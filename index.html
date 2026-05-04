@@ -280,7 +280,7 @@
     <div class="field">
       <label>방문 예약일 <span class="req">*</span></label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <input type="date" id="f-date">
+        <input type="date" id="f-date" min="2025-06-08" max="2025-06-21" lang="ko">
         <select id="f-time" style="height:42px;padding:0 13px;font-size:14px;font-family:'Noto Sans KR',sans-serif;border:1px solid var(--border);border-radius:var(--radius-sm);background:#FAFAF8;color:var(--text-primary);outline:none;appearance:none;background-image:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27%3E%3Cpath fill=%27%239E9B94%27 d=%27M6 8L1 3h10z%27/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 12px center;cursor:pointer;transition:border-color 0.15s;">
           <option value="">시간 선택</option>
         </select>
@@ -354,6 +354,18 @@
   // ✅ 여기에 Apps Script 웹앱 URL을 붙여넣으세요
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzMoHyJo_2bcrXYnhJ65s7AKhZ71UW2RuMx5mvP96pPPdNRTcgmCMepuud-iZvSZpHM/exec';
 
+  // 날짜 기본값을 한국 시간(KST) 기준으로 설정
+  (function setKSTDate() {
+    const now = new Date();
+    const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+    const today = kst.toISOString().slice(0, 10);
+    const input = document.getElementById('f-date');
+    // min/max 범위 안이면 오늘 날짜를 기본값으로
+    if (today >= '2025-06-08' && today <= '2025-06-21') {
+      input.value = today;
+    }
+  })();
+
   // 30분 단위 시간 옵션 생성 (09:00 ~ 20:00)
   (function generateTimeSlots() {
     const sel = document.getElementById('f-time');
@@ -397,7 +409,10 @@
     btn.disabled = true;
     btn.textContent = '등록 중...';
 
-    const payload = { date, time, oc, name, company, contact, agreed: '동의', timestamp: new Date().toLocaleString('ko-KR') };
+    // 날짜를 한국어 형식으로 변환 (예: 2025년 6월 8일)
+    const [y, m, d] = date.split('-');
+    const dateKR = y + '년 ' + parseInt(m) + '월 ' + parseInt(d) + '일';
+    const payload = { date: dateKR, time, oc, name, company, contact, agreed: '동의', timestamp: new Date(new Date().getTime() + 9*60*60*1000).toISOString().replace('T',' ').slice(0,19) };
 
     try {
       await fetch(APPS_SCRIPT_URL, {
