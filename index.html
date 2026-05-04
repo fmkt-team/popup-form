@@ -311,6 +311,27 @@
       <label>연락처 <span class="req">*</span></label>
       <input type="tel" id="f-contact" placeholder="010-0000-0000">
     </div>
+    <div class="field">
+      <label>직무 <span class="req">*</span></label>
+      <select id="f-job" onchange="toggleJobEtc()" style="width:100%;height:42px;padding:0 13px;font-size:14px;font-family:'Noto Sans KR',sans-serif;border:1px solid var(--border);border-radius:var(--radius-sm);background:#FAFAF8;color:var(--text-primary);outline:none;appearance:none;background-image:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27%3E%3Cpath fill=%27%239E9B94%27 d=%27M6 8L1 3h10z%27/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 12px center;cursor:pointer;transition:border-color 0.15s;">
+        <option value="">직무 선택</option>
+        <option>경영/임원</option>
+        <option>인사</option>
+        <option>총무</option>
+        <option>구매/자재</option>
+        <option>재무/회계</option>
+        <option>마케팅</option>
+        <option>영업</option>
+        <option>디자인</option>
+        <option>상품기획</option>
+        <option>IT/개발</option>
+        <option>기타</option>
+      </select>
+    </div>
+    <div class="field" id="job-etc-wrap" style="display:none;">
+      <label>직무 입력 <span class="req">*</span></label>
+      <input type="text" id="f-job-etc" placeholder="직무를 직접 입력해주세요">
+    </div>
   </div>
 
   <div class="card">
@@ -381,6 +402,12 @@
     }
   })();
 
+  function toggleJobEtc() {
+    const val = document.getElementById('f-job').value;
+    document.getElementById('job-etc-wrap').style.display = val === '기타' ? 'block' : 'none';
+    if (val !== '기타') document.getElementById('f-job-etc').value = '';
+  }
+
   function showToast(type, msg) {
     const el = document.getElementById('toast');
     el.className = 'toast ' + type;
@@ -398,9 +425,12 @@
     const name    = document.getElementById('f-name').value.trim();
     const company = document.getElementById('f-company').value.trim();
     const contact = document.getElementById('f-contact').value.trim();
+    const jobSelect = document.getElementById('f-job').value;
+    const jobEtc = document.getElementById('f-job-etc').value.trim();
+    const job = jobSelect === '기타' ? (jobEtc ? '기타 - ' + jobEtc : '') : jobSelect;
     const agreed  = document.getElementById('agree-privacy').checked;
 
-    if (!date || !time || !oc || !name || !company || !contact || !agreed) {
+    if (!date || !time || !oc || !name || !company || !contact || !job || !agreed) {
       alert('필수 정보를 모두 입력해주세요.');
       return;
     }
@@ -412,7 +442,7 @@
     // 날짜를 한국어 형식으로 변환 (예: 2025년 6월 8일)
     const [y, m, d] = date.split('-');
     const dateKR = y + '년 ' + parseInt(m) + '월 ' + parseInt(d) + '일';
-    const payload = { date: dateKR, time, oc, name, company, contact, agreed: '동의', timestamp: new Date(new Date().getTime() + 9*60*60*1000).toISOString().replace('T',' ').slice(0,19) };
+    const payload = { date: dateKR, time, oc, name, company, contact, job, agreed: '동의', timestamp: new Date(new Date().getTime() + 9*60*60*1000).toISOString().replace('T',' ').slice(0,19) };
 
     try {
       await fetch(APPS_SCRIPT_URL, {
@@ -429,6 +459,9 @@
       document.getElementById('f-name').value = '';
       document.getElementById('f-company').value = '';
       document.getElementById('f-contact').value = '';
+      document.getElementById('f-job').value = '';
+      document.getElementById('f-job-etc').value = '';
+      document.getElementById('job-etc-wrap').style.display = 'none';
       document.getElementById('agree-privacy').checked = false;
 
     } catch (e) {
