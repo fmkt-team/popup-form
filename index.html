@@ -303,7 +303,7 @@
       </div>
       <div class="field">
         <label>회사명 / 브랜드 <span class="req">*</span></label>
-        <input type="text" id="f-company" placeholder="(주)데스커">
+        <input type="text" id="f-company" placeholder="(주)퍼시스">
       </div>
     </div>
 
@@ -344,8 +344,8 @@
   <button class="submit-btn" onclick="submitForm()" id="submit-btn">등록하기</button>
 
   <div class="footer-note">
-    본 페이지는 퍼시스그룹 데스커 팝업 운영팀에서 관리합니다.<br>
-    문의: desker@fursys.com
+    본 페이지는 퍼시스에서 관리합니다.<br>
+    문의: jooyoung_park@fursys.com
   </div>
 
 </div>
@@ -388,13 +388,10 @@
     const contact = document.getElementById('f-contact').value.trim();
     const agreed  = document.getElementById('agree-privacy').checked;
 
-    if (!date)    { showToast('error', '방문 예약일을 선택해 주세요.'); return; }
-    if (!time)    { showToast('error', '방문 시간을 선택해 주세요.'); return; }
-    if (!oc)      { showToast('error', '담당 OC를 입력해 주세요.'); return; }
-    if (!name)    { showToast('error', '이름을 입력해 주세요.'); return; }
-    if (!company) { showToast('error', '회사명을 입력해 주세요.'); return; }
-    if (!contact) { showToast('error', '연락처를 입력해 주세요.'); return; }
-    if (!agreed)  { showToast('error', '개인정보 수집 및 이용에 동의해 주세요.'); return; }
+    if (!date || !time || !oc || !name || !company || !contact || !agreed) {
+      alert('필수 정보를 모두 입력해주세요.');
+      return;
+    }
 
     const btn = document.getElementById('submit-btn');
     btn.disabled = true;
@@ -410,7 +407,7 @@
         body: JSON.stringify(payload)
       });
 
-      showToast('success', '✓ 등록이 완료되었습니다. 방문 당일 안내드리겠습니다.');
+      alert('등록이 완료되었습니다.');
       document.getElementById('f-date').value = '';
       document.getElementById('f-time').value = '';
       document.getElementById('f-oc').value = '';
