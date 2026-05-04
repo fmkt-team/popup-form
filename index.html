@@ -280,7 +280,7 @@
     <div class="field">
       <label>방문 예약일 <span class="req">*</span></label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <input type="date" id="f-date" min="2025-06-08" max="2025-06-21" lang="ko">
+        <input type="date" id="f-date" min="2026-06-08" max="2026-06-21" lang="ko">
         <select id="f-time" style="height:42px;padding:0 13px;font-size:14px;font-family:'Noto Sans KR',sans-serif;border:1px solid var(--border);border-radius:var(--radius-sm);background:#FAFAF8;color:var(--text-primary);outline:none;appearance:none;background-image:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27%3E%3Cpath fill=%27%239E9B94%27 d=%27M6 8L1 3h10z%27/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 12px center;cursor:pointer;transition:border-color 0.15s;">
           <option value="">시간 선택</option>
         </select>
@@ -361,7 +361,7 @@
     const today = kst.toISOString().slice(0, 10);
     const input = document.getElementById('f-date');
     // min/max 범위 안이면 오늘 날짜를 기본값으로
-    if (today >= '2025-06-08' && today <= '2025-06-21') {
+    if (today >= '2026-06-08' && today <= '2026-06-21') {
       input.value = today;
     }
   })();
